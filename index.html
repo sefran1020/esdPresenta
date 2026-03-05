@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisión Bibliométrica: ESD en Educación Superior</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 28px; scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #0a0a1a;
+    color: #e8e8f0;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* ===== SLIDE CONTAINER ===== */
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem 4rem;
+    position: relative;
+    border-bottom: 2px solid rgba(255,255,255,0.06);
+  }
+
+  /* ===== BACKGROUNDS ===== */
+  .bg-gradient-1 { background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 50%, #0d253a 100%); }
+  .bg-gradient-2 { background: linear-gradient(135deg, #0a192f 0%, #112240 100%); }
+  .bg-gradient-3 { background: linear-gradient(135deg, #0b1622 0%, #162b3e 50%, #1a3a4a 100%); }
+  .bg-gradient-4 { background: linear-gradient(135deg, #071420 0%, #0f2535 50%, #183040 100%); }
+  .bg-gradient-5 { background: linear-gradient(135deg, #0c1929 0%, #15304a 100%); }
+  .bg-dark   { background: #0a0a1a; }
+  .bg-accent { background: linear-gradient(135deg, #1a3a5c 0%, #0d2137 100%); }
+  .bg-title  { background: linear-gradient(160deg, #0a1628 0%, #162d50 40%, #1a4068 100%); }
+  .bg-conclusion { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+
+  /* ===== TYPOGRAPHY ===== */
+  h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, #64ffda, #48c6ef);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #64ffda;
+    margin-bottom: 0.8rem;
+    border-left: 5px solid #64ffda;
+    padding-left: 0.7rem;
+  }
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #88d4f7;
+    margin-bottom: 0.5rem;
+  }
+  p, li { font-size: 1rem; margin-bottom: 0.5rem; }
+  .subtitle {
+    font-size: 1.15rem;
+    color: #a0b4c8;
+    font-weight: 400;
+    margin-bottom: 1.2rem;
+  }
+  .small-text { font-size: 0.75rem; color: #7a8ea0; }
+  strong, b { color: #64ffda; }
+  em { color: #f0c040; font-style: italic; }
+
+  /* ===== LISTS ===== */
+  ul, ol {
+    padding-left: 1.5rem;
+    margin-bottom: 0.6rem;
+  }
+  li { margin-bottom: 0.35rem; }
+  li::marker { color: #64ffda; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(100,255,218,0.15);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin: 0.6rem 0;
+    backdrop-filter: blur(8px);
+  }
+  .card-highlight {
+    background: rgba(100,255,218,0.06);
+    border-left: 4px solid #64ffda;
+  }
+  .card-warning {
+    background: rgba(240,192,64,0.06);
+    border-left: 4px solid #f0c040;
+  }
+  .card-red {
+    background: rgba(255,100,100,0.06);
+    border-left: 4px solid #ff6464;
+  }
+
+  /* ===== GRID ===== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.8rem; }
+
+  /* ===== STATS ===== */
+  .stat-box {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(100,255,218,0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(100,255,218,0.12);
+  }
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #64ffda, #48c6ef);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: #a0b4c8;
+    display: block;
+    margin-top: 0.2rem;
+  }
+
+  /* ===== TABLES ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.6rem 0;
+    font-size: 0.85rem;
+  }
+  th {
+    background: rgba(100,255,218,0.12);
+    color: #64ffda;
+    padding: 0.5rem 0.7rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid rgba(100,255,218,0.25);
+  }
+  td {
+    padding: 0.4rem 0.7rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  tr:hover td { background: rgba(100,255,218,0.04); }
+
+  /* ===== IMAGES ===== */
+  .fig-container {
+    text-align: center;
+    margin: 0.8rem 0;
+  }
+  .fig-container img {
+    max-width: 100%;
+    max-height: 55vh;
+    border-radius: 8px;
+    border: 1px solid rgba(100,255,218,0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .fig-caption {
+    font-size: 0.7rem;
+    color: #7a8ea0;
+    margin-top: 0.3rem;
+    font-style: italic;
+  }
+
+  /* ===== FLOW / ARROWS ===== */
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0.4rem 0;
+  }
+  .flow-num {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #64ffda, #48c6ef);
+    color: #0a1628;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .flow-content { flex: 1; }
+
+  /* ===== PILL BADGES ===== */
+  .pill {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin: 0.15rem 0.15rem;
+  }
+  .pill-green { background: rgba(100,255,218,0.15); color: #64ffda; border: 1px solid rgba(100,255,218,0.3); }
+  .pill-blue  { background: rgba(72,198,239,0.15); color: #48c6ef; border: 1px solid rgba(72,198,239,0.3); }
+  .pill-yellow { background: rgba(240,192,64,0.15); color: #f0c040; border: 1px solid rgba(240,192,64,0.3); }
+  .pill-red { background: rgba(255,100,100,0.15); color: #ff6464; border: 1px solid rgba(255,100,100,0.3); }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    height: 0.6rem;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0.3rem 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #64ffda, #48c6ef);
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #64ffda, transparent);
+    margin: 0.8rem 0;
+  }
+
+  /* ===== NAVIGATION ===== */
+  .slide-number {
+    position: absolute;
+    bottom: 1rem;
+    right: 2rem;
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 3rem;
+  }
+  .section-header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+  .section-header .subtitle {
+    font-size: 1.3rem;
+  }
+  .section-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #64ffda, #48c6ef, transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 0.8rem;
+    padding-left: 1rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.65rem;
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #64ffda;
+    border: 2px solid #0a1628;
+  }
+
+  /* ===== QUOTE ===== */
+  .quote {
+    border-left: 4px solid #f0c040;
+    padding: 0.8rem 1.2rem;
+    margin: 0.6rem 0;
+    background: rgba(240,192,64,0.05);
+    font-style: italic;
+    color: #c8d0da;
+    font-size: 1.05rem;
+  }
+
+  /* ===== RESPONSIVE (for editing, but designed for projector at 1920x1080) ===== */
+  @media (max-width: 1200px) {
+    html { font-size: 22px; }
+    .slide { padding: 2rem 2.5rem; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Print styles */
+  @media print {
+    .slide { page-break-after: always; min-height: auto; padding: 1cm; }
+    body { background: white; color: #222; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 1: PORTADA -->
+<!-- ============================================================== -->
+<div class="slide bg-title" id="slide-1">
+  <div style="text-align:center;">
+    <p class="small-text" style="font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:1rem; color:#64ffda;">Revisión Bibliométrica &bull; Análisis Temático Asistido por IA</p>
+    <h1 style="font-size:2.2rem; max-width:85%; margin:0 auto 1rem auto;">
+      Más Allá de la Conciencia Ambiental: Análisis Bibliométrico Global y Temático Asistido por IA de la Educación para el Desarrollo Sostenible en Educación Superior
+    </h1>
+    <div class="divider" style="margin:1rem auto;"></div>
+    <p class="subtitle" style="max-width:75%; margin:0 auto;">
+      Mapeo científico de 442 documentos &bull; Scopus, Web of Science & ERIC<br>
+      Síntesis temática inductiva con DeepSeek-Reasoner
+    </p>
+    <div class="grid-4" style="max-width:70%; margin:2rem auto 0 auto;">
+      <div class="stat-box">
+        <span class="stat-number">442</span>
+        <span class="stat-label">Documentos analizados</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">112</span>
+        <span class="stat-label">Países representados</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">6</span>
+        <span class="stat-label">Temas inductivos</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">92%</span>
+        <span class="stat-label">Score de fundamentación</span>
+      </div>
+    </div>
+    <p class="small-text" style="margin-top:2rem;">Educación para el Desarrollo Sostenible &bull; Educación Superior &bull; Bibliometría &bull; Inteligencia Artificial &bull; Habilidades Verdes</p>
+  </div>
+  <span class="slide-number">1</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 2: AGENDA -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-1" id="slide-2">
+  <h1>Estructura de la Presentación</h1>
+  <div class="divider"></div>
+  <div style="max-width:80%;">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <h3>Introducción y Fundamentación</h3>
+        <p class="small-text">Contexto global, crisis socio-ecológica y mandato educativo</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <h3>Objetivos y Justificación</h3>
+        <p class="small-text">Brechas identificadas y preguntas de investigación</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <h3>Metodología</h3>
+        <p class="small-text">Diseño dual: cienciometría + análisis temático con IA</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <h3>Resultados</h3>
+        <p class="small-text">Perfil descriptivo, estructura intelectual, análisis conceptual, brechas</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-content">
+        <h3>Discusión</h3>
+        <p class="small-text">Aportes críticos: economía verde, pedagogía, institucionalidad, digitalización</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">6</div>
+      <div class="flow-content">
+        <h3>Conclusiones</h3>
+        <p class="small-text">Síntesis, limitaciones y direcciones futuras</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">2</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- SECCIÓN: INTRODUCCIÓN -->
+<!-- ============================================================== -->
+<div class="section-header bg-accent" id="sec-intro">
+  <div class="section-icon">I</div>
+  <h1>Introducción y Fundamentación</h1>
+  <p class="subtitle">Del mandato global a la necesidad de mapeo científico</p>
+  <span class="slide-number">3</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 3: CONTEXTO GLOBAL -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-1" id="slide-3">
+  <h2>La Crisis Socio-Ecológica Global</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <p>Las crisis convergentes del siglo XXI han posicionado al <strong>desarrollo sostenible</strong> como el imperativo definitorio de nuestra era:</p>
+      <ul>
+        <li>Cambio climático acelerado</li>
+        <li>Pérdida de biodiversidad</li>
+        <li>Desigualdades sociales profundas</li>
+        <li>Degradación de recursos naturales</li>
+      </ul>
+      <div class="card card-highlight" style="margin-top:0.8rem;">
+        <p><strong>La educación</strong> ha sido identificada como el <em>catalizador primario</em> para las transformaciones societales necesarias.</p>
+      </div>
+    </div>
+    <div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>2005-2014</h3>
+          <p>Década de la ONU para la EDS &mdash; Elevó la conciencia ambiental y la institucionalizó en el discurso político global</p>
+        </div>
+        <div class="timeline-item">
+          <h3>2015</h3>
+          <p>Agenda 2030 y los ODS &mdash; Recalibró la trayectoria educativa global</p>
+        </div>
+        <div class="timeline-item">
+          <h3>ODS 4, Meta 4.7</h3>
+          <p>Todos los aprendices deben adquirir conocimientos y habilidades para promover el desarrollo sostenible</p>
+        </div>
+        <div class="timeline-item">
+          <h3>2020</h3>
+          <p>Hoja de Ruta UNESCO EDS para 2030</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">4</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 4: ROL DE LA EDUCACIÓN SUPERIOR -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-2" id="slide-4">
+  <h2>El Rol Crítico de la Educación Superior</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <p>Las universidades son <strong>incubadoras primarias</strong> de futuros líderes, formuladores de políticas, ingenieros y educadores.</p>
+      <div class="card" style="margin-top:0.6rem;">
+        <h3>Responsabilidad desproporcionada</h3>
+        <p>Su capacidad para integrar la sostenibilidad en su núcleo pedagógico <em>dicta directamente</em> la trayectoria de los esfuerzos globales de desarrollo sostenible.</p>
+      </div>
+      <div class="card card-warning" style="margin-top:0.6rem;">
+        <h3>Desafíos persistentes</h3>
+        <ul>
+          <li>Implementación fragmentada</li>
+          <li>Superposición curricular superficial</li>
+          <li>Inercia institucional considerable</li>
+          <li>Estructuras universitarias compartimentalizadas</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card card-highlight">
+        <h3>Competencias de sostenibilidad</h3>
+        <p>Dominios interconectados que los estudiantes deben desarrollar:</p>
+        <ul>
+          <li><strong>Pensamiento sistémico</strong></li>
+          <li><strong>Competencia anticipatoria</strong></li>
+          <li><strong>Competencia normativa</strong></li>
+          <li><strong>Habilidades interpersonales</strong></li>
+          <li><strong>Capacidad de acción estratégica</strong></li>
+        </ul>
+        <p class="small-text" style="margin-top:0.5rem;">Marcos fundamentales: Wiek et al. (2011), UNESCO (2017)</p>
+      </div>
+      <div class="card" style="margin-top:0.6rem;">
+        <h3>Tensión persistente</h3>
+        <p>Entre las <em>ambiciones holísticas</em> de los marcos de competencia y las <em>realidades fragmentadas</em> de la práctica pedagógica.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">5</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 5: EXPANSIÓN CONCEPTUAL -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-3" id="slide-5">
+  <h2>Expansión Conceptual del Campo</h2>
+  <div class="divider"></div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Alfabetización Climática</h3>
+      <p>Comprensión interdisciplinaria rigurosa del sistema climático terrestre, evaluación de información científica y toma de decisiones responsables.</p>
+      <p class="small-text">Trasciende la educación ambiental tradicional: emergencia socio-económica y de salud pública.</p>
+    </div>
+    <div class="card">
+      <h3>Habilidades Verdes y Economía Verde</h3>
+      <p>La descarbonización y la economía circular generan demanda sin precedentes de profesionales equipados para la transición.</p>
+      <p class="small-text">Desajuste persistente entre currículos académicos y requisitos de industrias sostenibles.</p>
+    </div>
+    <div class="card">
+      <h3>Enfoque de Institución Integral</h3>
+      <p>La sostenibilidad debe permear: gestión del campus, gobernanza, agendas de investigación y relaciones comunitarias.</p>
+      <p class="small-text">Barreras: silos institucionales, restricciones de recursos, métricas académicas tradicionales.</p>
+    </div>
+  </div>
+  <div class="card card-warning" style="margin-top:1rem;">
+    <h3>Transformación digital + Limitaciones metodológicas</h3>
+    <div class="grid-2">
+      <p>La IA generativa y las plataformas e-learning ofrecen oportunidades pero arriesgan exacerbar desigualdades. Preguntas críticas sobre eficacia de entornos mediados.</p>
+      <p>Sobre-dependencia en encuestas auto-reportadas y estudios de caso pequeños. <strong>Escasez aguda</strong> de investigación longitudinal y diseños experimentales/cuasi-experimentales.</p>
+    </div>
+  </div>
+  <span class="slide-number">6</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 6: JUSTIFICACIÓN Y OBJETIVOS -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-4" id="slide-6">
+  <h2>Justificación y Objetivos de la Revisión</h2>
+  <div class="divider"></div>
+  <div class="card card-red" style="margin-bottom:1rem;">
+    <h3>La Brecha Identificada</h3>
+    <p>El campo enfrenta <strong>fragmentación epistémica severa</strong>: tradiciones de investigación sobre EDS, alfabetización climática y habilidades verdes operan en <em>aislamiento intelectual</em>, generando marcos redundantes sin consolidar una base de evidencia cohesiva.</p>
+  </div>
+  <h3>Objetivos Fundamentales</h3>
+  <div class="grid-2">
+    <div>
+      <div class="flow-step">
+        <div class="flow-num">O1</div>
+        <div class="flow-content">
+          <p>Trazar empíricamente la <strong>dinámica temporal</strong> y mapear la <strong>distribución geográfica</strong> de la producción investigativa, revelando asimetrías globales sistémicas.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">O2</div>
+        <div class="flow-content">
+          <p>Elucidar la <strong>arquitectura intelectual</strong> compleja del campo: cómo los marcos de competencias intersectan con constructos emergentes (alfabetización climática, economía verde).</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-step">
+        <div class="flow-num">O3</div>
+        <div class="flow-content">
+          <p>Interrogar sistemáticamente los <strong>diseños metodológicos</strong>, las poblaciones de estudio y las intervenciones pedagógicas, evaluando el rigor evidencial.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">O4</div>
+        <div class="flow-content">
+          <p>Sintetizar inductivamente el <strong>núcleo temático</strong> para identificar ausencias metodológicas estructurales y <strong>fronteras de investigación</strong> emergentes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">7</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- SECCIÓN: METODOLOGÍA -->
+<!-- ============================================================== -->
+<div class="section-header bg-accent" id="sec-metodo">
+  <div class="section-icon">II</div>
+  <h1>Metodología</h1>
+  <p class="subtitle">Diseño metodológico dual: Cienciometría + Análisis Temático con IA</p>
+  <span class="slide-number">8</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 7: DISEÑO GENERAL -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-1" id="slide-7">
+  <h2>Diseño Metodológico Integrado</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <div class="card card-highlight">
+        <h3>Componente 1: Mapeo Científico</h3>
+        <p>Algoritmos macroscópicos de ciencia para decodificar visual y matemáticamente la <strong>arquitectura intelectual</strong> del campo.</p>
+        <ul>
+          <li>Co-citación de referencias</li>
+          <li>Acoplamiento bibliográfico</li>
+          <li>Co-ocurrencia de palabras clave</li>
+          <li>Redes de co-autoría</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card card-highlight">
+        <h3>Componente 2: Análisis Temático Inductivo con IA</h3>
+        <p>Modelo de lenguaje grande (DeepSeek-Reasoner) para categorizar <strong>conceptos emergentes</strong> y matices cualitativos de 442 resúmenes.</p>
+        <ul>
+          <li>Mapeo temático inductivo (sin marcos a priori)</li>
+          <li>Análisis inter-temático</li>
+          <li>Construcción de marco analítico</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:1rem;">
+    <h3>Etapas Secuenciales</h3>
+    <div class="grid-4">
+      <div class="stat-box">
+        <span class="stat-number" style="font-size:1.5rem;">E1</span>
+        <span class="stat-label">Adquisición de datos multi-base</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" style="font-size:1.5rem;">E2</span>
+        <span class="stat-label">Deduplicación y filtrado de calidad</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" style="font-size:1.5rem;">E3</span>
+        <span class="stat-label">Mapeo científico y redes bibliométricas</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" style="font-size:1.5rem;">E4</span>
+        <span class="stat-label">Clustering temático inductivo</span>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">9</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 8: ADQUISICIÓN DE DATOS -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-2" id="slide-8">
+  <h2>Adquisición de Datos y Estrategia de Búsqueda</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <p><strong>Fecha de búsqueda:</strong> 25 de febrero de 2026</p>
+      <h3 style="margin-top:0.5rem;">Tres bases de datos complementarias</h3>
+      <div class="card" style="margin-top:0.4rem;">
+        <p><span class="pill pill-green">Scopus</span> Cobertura multidisciplinaria amplia</p>
+        <p><span class="pill pill-blue">Web of Science</span> Core Collection &mdash; rigor indexado</p>
+        <p><span class="pill pill-yellow">ERIC</span> Profundidad pedagógica especializada</p>
+      </div>
+      <h3 style="margin-top:0.6rem;">Estrategia Booleana &mdash; 3 dominios</h3>
+      <ol>
+        <li><strong>Contexto educativo:</strong> "higher education", "university", "vocational training"</li>
+        <li><strong>Paradigma de sostenibilidad:</strong> "sustainable development", "SDG", "climate literacy", "green skills"</li>
+        <li><strong>Foco pedagógico:</strong> "curriculum", "competence", "teaching", "integration"</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Criterios de inclusión/exclusión</h3>
+      <div class="card">
+        <p><span class="pill pill-green">Incluidos</span></p>
+        <ul>
+          <li>Artículos de revista revisados por pares</li>
+          <li>Proceedings de conferencia</li>
+          <li>Capítulos de libro académico</li>
+        </ul>
+      </div>
+      <div class="card card-red" style="margin-top:0.4rem;">
+        <p><span class="pill pill-red">Excluidos</span></p>
+        <ul>
+          <li>Material no revisado por pares</li>
+          <li>Editoriales</li>
+          <li>Revisiones sistemáticas (evitar circularidad epistemológica)</li>
+        </ul>
+      </div>
+      <div class="card card-highlight" style="margin-top:0.4rem;">
+        <p><strong>Alcance temporal:</strong> Sin restricción &mdash; captura la trayectoria evolutiva completa hasta fecha de recuperación.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">10</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 9: PROCESAMIENTO Y DEDUPLICACIÓN -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-3" id="slide-9">
+  <h2>Procesamiento, Deduplicación y Filtrado de Calidad</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <h3>Pipeline de Curación</h3>
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <p><strong>Recuperación inicial:</strong> 3,367 registros brutos</p>
+          <p class="small-text">Scopus: 2,096 | WoS: 1,195 | ERIC: 76</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <p><strong>Deduplicación por DOI:</strong> 812 duplicados eliminados</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <p><strong>Fuzzy matching (Levenshtein):</strong> 46 duplicados adicionales</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <p><strong>Total deduplicados:</strong> 858 &rarr; <strong>1,987 documentos únicos</strong></p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <p><strong>Filtro de metadatos incompletos:</strong> &minus;17 registros</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">6</div>
+        <div class="flow-content">
+          <p><strong>Filtro NLP anti-polisemia ("ESD" = Endoscopic Submucosal Dissection):</strong> &minus;520 registros médicos</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="fig-container">
+        <img src="figuras/enriquecimientoDataConsolidatinScreeningFlow.png" alt="Diagrama de flujo de procesamiento y filtrado">
+        <p class="fig-caption">Flujo de procesamiento, deduplicación y filtrado de calidad</p>
+      </div>
+      <div class="card card-highlight" style="margin-top:0.6rem;">
+        <h3>Corpus Final Analítico</h3>
+        <div class="grid-3" style="margin-top:0.3rem;">
+          <div class="stat-box">
+            <span class="stat-number" style="font-size:2rem;">442</span>
+            <span class="stat-label">Documentos</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number" style="font-size:2rem;">100%</span>
+            <span class="stat-label">Con título y resumen</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number" style="font-size:2rem;">92.9%</span>
+            <span class="stat-label">Completitud DOI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">11</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 10: ANÁLISIS BIBLIOMÉTRICO -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-4" id="slide-10">
+  <h2>Mapeo Científico y Análisis Bibliométrico</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <h3>Estadísticas bibliométricas descriptivas</h3>
+      <ul>
+        <li>Trayectorias de publicación y tasas de crecimiento</li>
+        <li>Autores, instituciones y regiones más prolíficos</li>
+      </ul>
+      <h3 style="margin-top:0.6rem;">Técnicas relacionales</h3>
+      <div class="card">
+        <p><strong>Co-ocurrencia de palabras clave:</strong> Frecuencia de convergencia de conceptos clave dentro del mismo documento. Principio: palabras frecuentemente yuxtapuestas = temas epistémicos subyacentes.</p>
+      </div>
+      <div class="card" style="margin-top:0.4rem;">
+        <p><strong>Acoplamiento bibliográfico:</strong> Similitud entre documentos basada en referencias compartidas. Identifica "colegios invisibles" y evalúa cohesión estructural.</p>
+      </div>
+      <div class="card" style="margin-top:0.4rem;">
+        <p><strong>Co-citación de referencias:</strong> Identificación de los pilares intelectuales del campo a través de obras citadas conjuntamente.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card card-highlight">
+        <h3>Herramientas</h3>
+        <ul>
+          <li>Bibliotecas bibliométricas en Python</li>
+          <li>Software especializado de visualización de redes</li>
+          <li>Superposiciones temporales para diferenciar áreas maduras vs. fronteras emergentes</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:0.6rem;">
+        <h3>Visualizaciones generadas</h3>
+        <ul>
+          <li>Redes de co-autoría por países y autores</li>
+          <li>Mapa de co-citación de referencias</li>
+          <li>Red de co-ocurrencia de palabras clave</li>
+          <li>Densidad de palabras clave</li>
+          <li>Diagrama Sankey (población &rarr; foco &rarr; herramienta)</li>
+          <li>Radar de focos por población</li>
+          <li>Matriz de cobertura Métodos &times; Conceptos</li>
+          <li>Radar de fronteras de investigación</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">12</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 11: ANÁLISIS TEMÁTICO CON IA -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-5" id="slide-11">
+  <h2>Análisis Temático Inductivo Asistido por IA</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <h3>Pipeline de 3 Fases</h3>
+      <div class="card" style="margin-top:0.4rem;">
+        <h3><span class="pill pill-green">Fase 1</span> Mapeo Temático Inductivo</h3>
+        <p>El LLM ingesta algorítmicamente el dataset para identificar y extraer categorías conceptuales emergentes <strong>sin marcos teóricos a priori</strong>.</p>
+        <p style="margin-top:0.3rem;"><em>Resultado: 6 clusters temáticos primarios</em></p>
+      </div>
+      <div class="card" style="margin-top:0.4rem;">
+        <h3><span class="pill pill-blue">Fase 2</span> Análisis Inter-Temático</h3>
+        <p>Análisis de relaciones estructurales latentes. Identifica 3 ejes analíticos dominantes:</p>
+        <ul>
+          <li>Entrega educativa vs. Soporte institucional</li>
+          <li>Proceso vs. Resultado</li>
+          <li>Capital humano vs. Integración estructural</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:0.4rem;">
+        <h3><span class="pill pill-yellow">Fase 3</span> Construcción de Marco Analítico</h3>
+        <p>Selección del <strong>Marco de Integración Institucional-Educativa</strong> (captura 60-70% del corpus).</p>
+      </div>
+    </div>
+    <div>
+      <div class="fig-container">
+        <img src="figuras/TemasInductivos.png" alt="Clusters temáticos inductivos">
+        <p class="fig-caption">Clustering temático inductivo: 6 clusters primarios</p>
+      </div>
+      <div class="fig-container" style="margin-top:0.6rem;">
+        <img src="figuras/traingaulacionVerificacion.png" alt="Protocolo de verificación">
+        <p class="fig-caption">Protocolo de verificación para mitigar alucinaciones algorítmicas</p>
+      </div>
+      <div class="card card-highlight" style="margin-top:0.4rem;">
+        <p><strong>Grounding Score:</strong> <span style="font-size:1.3rem; color:#64ffda;">92%</span></p>
+        <p class="small-text">37 flags de alucinación revisados manualmente y validados/corregidos por el equipo investigador.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">13</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- SECCIÓN: RESULTADOS -->
+<!-- ============================================================== -->
+<div class="section-header bg-accent" id="sec-resultados">
+  <div class="section-icon">III</div>
+  <h1>Resultados</h1>
+  <p class="subtitle">Hallazgos principales de la revisión bibliométrica y el análisis temático</p>
+  <span class="slide-number">14</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 12: PERFIL TEMPORAL -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-1" id="slide-12">
+  <h2>Perfil Descriptivo y Dinámica Temporal</h2>
+  <div class="divider"></div>
+  <p><strong>442 documentos</strong> del período 2013&ndash;2026 revelan una aceleración marcada tras la Agenda 2030:</p>
+  <div class="grid-2" style="margin-top:0.6rem;">
+    <div>
+      <h3>Crecimiento Exponencial</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <p><strong>2013-2016:</strong> 8 documentos</p>
+        </div>
+        <div class="timeline-item">
+          <p><strong>2017-2018:</strong> ~30 documentos</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:7%"></div></div>
+        </div>
+        <div class="timeline-item">
+          <p><strong>2019-2020:</strong> ~60 documentos</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:14%"></div></div>
+        </div>
+        <div class="timeline-item">
+          <p><strong>2021-2022:</strong> ~100 documentos</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:23%"></div></div>
+        </div>
+        <div class="timeline-item">
+          <p><strong>2023-2024:</strong> ~130 documentos</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+        </div>
+        <div class="timeline-item">
+          <p><strong>2025-2026:</strong> ~115 documentos (parcial)</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:26%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Top 5 Documentos Más Citados</h3>
+      <table>
+        <tr><th>#</th><th>Documento</th><th>Citas</th></tr>
+        <tr><td>1</td><td>Franco et al. (2019)</td><td><strong>298</strong></td></tr>
+        <tr><td>2</td><td>Schmitt et al. (2018)</td><td><strong>188</strong></td></tr>
+        <tr><td>3</td><td>Caeiro et al. (2020)</td><td><strong>175</strong></td></tr>
+        <tr><td>4</td><td>Leal Filho (2017a)</td><td><strong>171</strong></td></tr>
+        <tr><td>5</td><td>Leal Filho (2017b)</td><td><strong>155</strong></td></tr>
+      </table>
+      <div class="card card-highlight" style="margin-top:0.6rem;">
+        <p><strong>2019</strong> emerge como año bisagra: 5 de los 10 trabajos más citados convergen en marcos de competencias, enfoques institucionales y la agenda ODS.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">15</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 13: DISTRIBUCIÓN GEOGRÁFICA -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-2" id="slide-13">
+  <h2>Distribución Geográfica e Institucional</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <h3>Concentración Euro-céntrica</h3>
+      <table>
+        <tr><th>País</th><th>n</th><th>%</th></tr>
+        <tr><td>Alemania</td><td>30</td><td>6.8%</td></tr>
+        <tr><td>Reino Unido</td><td>23</td><td>5.2%</td></tr>
+        <tr><td>España</td><td>20</td><td>4.5%</td></tr>
+        <tr><td>China</td><td>18</td><td>4.1%</td></tr>
+        <tr><td>Malasia</td><td>12</td><td>2.7%</td></tr>
+        <tr><td>EE.UU.</td><td>9</td><td>2.0%</td></tr>
+        <tr><td>Suecia</td><td>7</td><td>1.6%</td></tr>
+        <tr><td>Colombia</td><td>7</td><td>1.6%</td></tr>
+        <tr><td>Sudáfrica</td><td>7</td><td>1.6%</td></tr>
+      </table>
+      <div class="card card-warning" style="margin-top:0.5rem;">
+        <p><em>Hallazgo notable:</em> EE.UU. contribuye solo 2.0% pese a su infraestructura académica &mdash; asimetría significativa.</p>
+      </div>
+    </div>
+    <div>
+      <div class="fig-container">
+        <img src="figuras/geographic_distribution.png" alt="Distribución geográfica">
+        <p class="fig-caption">Distribución geográfica de publicaciones (n = 442)</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">16</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 14: REDES DE CO-AUTORÍA -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-3" id="slide-14">
+  <h2>Redes de Colaboración Internacional</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <h3>Co-autoría por Países</h3>
+      <p><strong>91 naciones</strong> organizadas en <strong>18 clusters</strong></p>
+      <div class="card" style="margin-top:0.5rem;">
+        <h3>Hubs principales</h3>
+        <ul>
+          <li><strong>Reino Unido:</strong> 36 enlaces, TLS = 47 (hub primario)</li>
+          <li><strong>Alemania:</strong> 21 enlaces, TLS = 27</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:0.4rem;">
+        <h3>Clusters identificados</h3>
+        <ul>
+          <li><span class="pill pill-blue">Nórdico</span> Suecia, Finlandia, Dinamarca, Noruega + Golfo (Qatar)</li>
+          <li><span class="pill pill-yellow">Iberoamericano</span> España, Colombia, México, Ecuador, Portugal</li>
+          <li><span class="pill pill-green">Germánico</span> Alemania con lazos a socios hispanos y latinoamericanos</li>
+        </ul>
+      </div>
+      <div class="card card-red" style="margin-top:0.4rem;">
+        <p><strong>Fragmentación:</strong> Equipos de 4-10 miembros, predominantemente independientes. Intercambio trans-regional y trans-paradigmático <em>limitado</em>.</p>
+      </div>
+    </div>
+    <div>
+      <div class="fig-container">
+        <img src="figuras/coauthorship_countries.png" alt="Red de co-autoría por países">
+        <p class="fig-caption">Red de co-autoría por países. Tamaño de nodo = publicaciones; colores = clusters</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">17</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 15: ESTRUCTURA INTELECTUAL -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-4" id="slide-15">
+  <h2>Estructura Intelectual: Cinco Pilares del Campo</h2>
+  <div class="divider"></div>
+  <div class="fig-container" style="margin-bottom:0.6rem;">
+    <img src="figuras/cocitation_map.png" alt="Mapa de co-citación" style="max-height:40vh;">
+    <p class="fig-caption">Red de co-citación de referencias: 200 referencias, 24 clusters</p>
+  </div>
+  <div class="grid-3" style="font-size:0.85rem;">
+    <div class="card">
+      <h3 style="font-size:1rem;">Pilar 1: Marcos de Competencias</h3>
+      <p><strong>Wiek et al. (2011)</strong> &mdash; TLS: 1,702, 102 citas. Referencia más co-citada. UNESCO (2017), Lozano et al. (2017), Brundiers et al. (2020).</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:1rem;">Pilar 2: Transformación Institucional</h3>
+      <p><strong>Wals (2013)</strong> &mdash; TLS: 330. Enfoques de institución integral. Pauw et al. (2015), O'Flaherty & Liddy (2017).</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:1rem;">Pilar 3: Integración Curricular</h3>
+      <p>Lambrechts et al. (2012), Mula et al. (2017), Mochizuki & Fadeeva (2010).</p>
+    </div>
+  </div>
+  <div class="grid-2" style="margin-top:0.5rem; font-size:0.85rem;">
+    <div class="card">
+      <h3 style="font-size:1rem;">Pilar 4: Implementación de ODS</h3>
+      <p><strong>Leal Filho et al. (2019)</strong> &mdash; TLS: 345. Integración de los Objetivos de Desarrollo Sostenible en la educación superior.</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:1rem;">Pilar 5: Dominio Afectivo</h3>
+      <p><strong>Barth et al. (2007)</strong> &mdash; TLS: 705. Puente entre psicología ambiental y práctica educativa. Shephard (2008), Kollmuss & Agyeman (2002).</p>
+    </div>
+  </div>
+  <span class="slide-number">18</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 16: ESTRUCTURA CONCEPTUAL - KEYWORDS -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-5" id="slide-16">
+  <h2>Estructura Conceptual: Red de Palabras Clave</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <div class="fig-container">
+        <img src="figuras/keyword_cooccurrence.png" alt="Red de co-ocurrencia de palabras clave">
+        <p class="fig-caption">362 palabras clave en 8 clusters temáticos</p>
+      </div>
+    </div>
+    <div>
+      <h3>Núcleo Conceptual</h3>
+      <table style="font-size:0.8rem;">
+        <tr><th>Palabra clave</th><th>Ocurrencias</th><th>TLS</th></tr>
+        <tr><td>Higher education</td><td>159</td><td>997</td></tr>
+        <tr><td>Education for SD</td><td>156</td><td>797</td></tr>
+        <tr><td>Sustainable development</td><td>149</td><td>1,061</td></tr>
+        <tr><td>Sustainability</td><td>129</td><td>843</td></tr>
+      </table>
+      <h3 style="margin-top:0.5rem;">8 Clusters Temáticos</h3>
+      <div style="font-size:0.8rem;">
+        <p><span class="pill pill-green">C1</span> Marcos, currículo, evaluación</p>
+        <p><span class="pill pill-blue">C2</span> Implementación EDS, ODS, habilidades verdes</p>
+        <p><span class="pill pill-yellow">C3</span> Gobernanza, vocacional, transdisciplinariedad</p>
+        <p><span class="pill pill-red">C4</span> Cambio climático, salud (año prom. 2022.86 &mdash; <em>más reciente</em>)</p>
+        <p><span class="pill pill-blue">C5</span> Ingeniería, digital, economía circular</p>
+        <p><span class="pill pill-green">C6</span> Enseñanza, conocimiento, actitudes, comportamiento</p>
+        <p><span class="pill pill-yellow">C7</span> Educación ambiental, evaluación estudiantil</p>
+        <p><span class="pill pill-red">C8</span> Emergente: mapeo y etiquetado (año 2025)</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">19</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 17: DENSIDAD DE KEYWORDS -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-1" id="slide-17">
+  <h2>Mapa de Densidad Conceptual</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div class="fig-container">
+      <img src="figuras/network_keyword_cooccurrence_density.png" alt="Densidad de co-ocurrencia">
+      <p class="fig-caption">Visualización de densidad. Amarillo/rojo = alta densidad; azul = baja densidad</p>
+    </div>
+    <div>
+      <div class="card card-highlight">
+        <h3>Zona de Alta Densidad (Núcleo)</h3>
+        <p>Triángulo: <strong>sustainable development</strong> &harr; <strong>higher education</strong> &harr; <strong>education for sustainable development</strong></p>
+      </div>
+      <div class="card card-warning" style="margin-top:0.5rem;">
+        <h3>Zonas Periféricas (Crecimiento Rápido pero Subrepresentadas)</h3>
+        <ul>
+          <li><em>Climate change education</em></li>
+          <li><em>Vocational education</em></li>
+          <li><em>Green skills</em></li>
+          <li><em>Circular economy</em></li>
+        </ul>
+        <p class="small-text" style="margin-top:0.3rem;">Estos términos crecen rápidamente pero siguen subrepresentados en relación al núcleo EDS.</p>
+      </div>
+      <div class="card" style="margin-top:0.5rem;">
+        <h3>Implicación</h3>
+        <p>Las tradiciones de investigación sobre EDS, alfabetización climática y habilidades verdes aún operan en <strong>aislamiento relativo</strong>, confirmando la fragmentación epistémica señalada.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">20</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 18: POBLACIONES Y METODOLOGÍAS -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-2" id="slide-18">
+  <h2>Caracterización de Poblaciones y Diseños de Investigación</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <h3>Poblaciones de Estudio</h3>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+          <span>Estudiantes (todas las categorías)</span>
+          <strong>43.2%</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:43%"></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.4rem;">
+          <span>No especificada</span>
+          <strong>17.9%</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:18%; background: linear-gradient(90deg, #f0c040, #ff9800);"></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.4rem;">
+          <span>Docentes y educadores</span>
+          <strong>8.6%</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:9%; background: linear-gradient(90deg, #ff6464, #ff4444);"></div></div>
+      </div>
+      <div class="card card-warning" style="margin-top:0.5rem;">
+        <p><em>Brecha crítica:</em> El 17.9% no reporta su población de estudio &mdash; problema significativo de transparencia metodológica.</p>
+      </div>
+      <div class="fig-container" style="margin-top:0.5rem;">
+        <img src="figuras/temporal_evolution_populations.png" alt="Evolución temporal de poblaciones" style="max-height:25vh;">
+        <p class="fig-caption">Evolución temporal de categorías poblacionales</p>
+      </div>
+    </div>
+    <div>
+      <h3>Diseños de Investigación</h3>
+      <table style="font-size:0.82rem;">
+        <tr><th>Diseño</th><th>n</th><th>%</th></tr>
+        <tr><td>Estudio de caso</td><td>117</td><td>26.5%</td></tr>
+        <tr><td>Encuesta</td><td>105</td><td>23.8%</td></tr>
+        <tr><td>Cuantitativo</td><td>57</td><td>12.9%</td></tr>
+        <tr><td>Cualitativo</td><td>53</td><td>12.0%</td></tr>
+        <tr><td>Entrevistas</td><td>52</td><td>11.8%</td></tr>
+        <tr><td>Métodos mixtos</td><td>42</td><td>9.5%</td></tr>
+        <tr><td>Investigación-acción</td><td>23</td><td>5.2%</td></tr>
+        <tr style="color:#ff6464;"><td><strong>Experimental</strong></td><td><strong>18</strong></td><td><strong>4.1%</strong></td></tr>
+        <tr style="color:#ff6464;"><td><strong>Cuasi-experimental</strong></td><td><strong>9</strong></td><td><strong>2.0%</strong></td></tr>
+      </table>
+      <div class="card card-red" style="margin-top:0.5rem;">
+        <p><strong>Solo 6.1%</strong> de diseños experimentales + cuasi-experimentales &mdash; evidencia causal severamente limitada sobre efectividad pedagógica.</p>
+      </div>
+      <div class="card" style="margin-top:0.4rem;">
+        <h3>Tamaños muestrales (n=144)</h3>
+        <p>Mediana: <strong>193.5</strong> | Media: <strong>873.3</strong> | Rango: 4 &ndash; 61,376</p>
+        <p class="small-text">Ratio media/mediana = 4.5:1 &rarr; dominancia de estudios pequeños-medianos</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">21</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 19: FOCO DE INVESTIGACIÓN -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-3" id="slide-19">
+  <h2>Focos de Investigación y Herramientas/Intervenciones</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <h3>Distribución del Foco de Investigación</h3>
+      <table style="font-size:0.82rem;">
+        <tr><th>Foco</th><th>n</th><th>%</th></tr>
+        <tr><td>Diseño Curricular e Integración</td><td>81</td><td>18.3%</td></tr>
+        <tr><td>Métodos de Enseñanza y Pedagogía</td><td>77</td><td>17.4%</td></tr>
+        <tr><td>Política y Estrategia Institucional</td><td>41</td><td>9.3%</td></tr>
+        <tr><td>Desarrollo Profesional</td><td>38</td><td>8.6%</td></tr>
+        <tr><td>Resultados de Aprendizaje</td><td>33</td><td>7.5%</td></tr>
+        <tr><td>Aprendizaje Experiencial y PBL</td><td>33</td><td>7.5%</td></tr>
+        <tr><td>Competencias y Habilidades</td><td>29</td><td>6.6%</td></tr>
+        <tr><td>Percepciones Estudiantiles</td><td>26</td><td>5.9%</td></tr>
+      </table>
+      <div class="card card-red" style="margin-top:0.5rem;">
+        <h3>Críticamente subrepresentados</h3>
+        <ul>
+          <li>Tecnología y Aprendizaje Digital: <strong>n = 6</strong></li>
+          <li>Interdisciplinariedad y Pensamiento Sistémico: <strong>n = 4</strong></li>
+          <li>Percepciones de Profesores: <strong>n = 3</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="fig-container">
+        <img src="figuras/sankey_population_focus_tool.png" alt="Diagrama Sankey">
+        <p class="fig-caption">Flujos: Población &rarr; Foco de investigación &rarr; Herramientas/Intervenciones</p>
+      </div>
+      <div class="fig-container" style="margin-top:0.5rem;">
+        <img src="figuras/focus_radar_by_population.png" alt="Radar de focos" style="max-height:25vh;">
+        <p class="fig-caption">Radar de focos de investigación por tipo de población</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">22</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 20: SÍNTESIS TEMÁTICA -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-4" id="slide-20">
+  <h2>Síntesis Temática Inductiva: 6 Temas y 12 Sub-temas</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <table style="font-size:0.78rem;">
+        <tr><th>Tema</th><th>Arts.</th><th>Robustez</th></tr>
+        <tr>
+          <td><strong>1. Diseño Curricular e Integración de Contenidos</strong><br>
+          <span class="small-text">(a) Integración EDS en currículos; (b) Educación climática</span></td>
+          <td>124</td>
+          <td><span class="pill pill-green">Alta</span></td>
+        </tr>
+        <tr>
+          <td><strong>2. Enfoques Pedagógicos y Ambientes de Aprendizaje</strong><br>
+          <span class="small-text">(a) ABP; (b) Experiencial; (c) Tecnología</span></td>
+          <td>148</td>
+          <td><span class="pill pill-green">Alta</span></td>
+        </tr>
+        <tr>
+          <td><strong>3. Competencias y Resultados Educativos</strong><br>
+          <span class="small-text">(a) Conocimiento, habilidades, actitudes; (b) Liderazgo/activismo</span></td>
+          <td>130</td>
+          <td><span class="pill pill-yellow">Media</span></td>
+        </tr>
+        <tr>
+          <td><strong>4. Estrategias Institucionales y Colaborativas</strong><br>
+          <span class="small-text">(a) Políticas universitarias; (b) Enfoque de institución integral</span></td>
+          <td>100</td>
+          <td><span class="pill pill-green">Alta</span></td>
+        </tr>
+        <tr>
+          <td><strong>5. Evaluación de Efectividad de la EDS</strong><br>
+          <span class="small-text">(a) Métodos de evaluación, medición de competencias</span></td>
+          <td>59</td>
+          <td><span class="pill pill-green">Alta</span></td>
+        </tr>
+        <tr>
+          <td><strong>6. Desarrollo Profesional Docente</strong><br>
+          <span class="small-text">(a) Programas de formación; (b) Competencia docente en sostenibilidad</span></td>
+          <td>37</td>
+          <td><span class="pill pill-green">Alta</span></td>
+        </tr>
+      </table>
+      <p class="small-text" style="margin-top:0.4rem;">182 artículos aparecen en múltiples temas. Grounding score promedio: 0.92</p>
+    </div>
+    <div>
+      <h3>Relaciones Inter-Temáticas</h3>
+      <div class="card" style="margin-top:0.3rem;">
+        <p><span class="pill pill-green">Complementarias</span></p>
+        <ul style="font-size:0.85rem;">
+          <li>Currículo &harr; Pedagogía (alta robustez)</li>
+          <li>Evaluación &harr; Competencias (alta robustez)</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:0.3rem;">
+        <p><span class="pill pill-yellow">Causales</span></p>
+        <ul style="font-size:0.85rem;">
+          <li>Desarrollo Docente &rarr; Diseño Curricular (media)</li>
+          <li>Pedagogía &rarr; Competencias (media)</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:0.3rem;">
+        <p><span class="pill pill-blue">Asociativas</span></p>
+        <ul style="font-size:0.85rem;">
+          <li>Estrategias Institucionales &harr; Currículo</li>
+          <li>Estrategias Institucionales &harr; Desarrollo Docente</li>
+        </ul>
+      </div>
+      <div class="card card-highlight" style="margin-top:0.4rem;">
+        <h3>3 Configuraciones Recurrentes</h3>
+        <ol style="font-size:0.85rem;">
+          <li><strong>Diseño Educativo Integrado</strong> (currículo + pedagogía + competencias)</li>
+          <li><strong>Sistema de Soporte Institucional</strong> (estrategias + desarrollo docente)</li>
+          <li><strong>Alineación Evaluación-Resultado</strong> (instrumentos + competencias)</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">23</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 21: BRECHAS Y FRONTERAS -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-5" id="slide-21">
+  <h2>Brechas de Conocimiento y Fronteras de Investigación</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <h3>40 Brechas Identificadas</h3>
+      <div class="grid-3" style="margin:0.4rem 0;">
+        <div class="stat-box">
+          <span class="stat-number" style="font-size:1.8rem;">10</span>
+          <span class="stat-label">Estructurales</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" style="font-size:1.8rem;">26</span>
+          <span class="stat-label">Declaradas</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" style="font-size:1.8rem;">4</span>
+          <span class="stat-label">Emergentes</span>
+        </div>
+      </div>
+      <div class="card card-red" style="margin-top:0.5rem;">
+        <h3>Brechas Estructurales Clave</h3>
+        <p>La tradición cualitativa está <strong>sistemáticamente ausente</strong> de dominios de ciencias naturales y técnicos: energía, renovables, biología, ecología, agricultura.</p>
+        <p style="margin-top:0.3rem;">Ausencia de combinaciones: estudio de caso &times; ecología, simulación &times; pedagogía, cuantitativo &times; e-learning.</p>
+      </div>
+      <div class="card card-warning" style="margin-top:0.4rem;">
+        <h3>Brechas Declaradas Convergentes</h3>
+        <ul style="font-size:0.85rem;">
+          <li>Escasez de investigación longitudinal</li>
+          <li>Ausencia de estudios comparativos (presencial vs. digital)</li>
+          <li>Modelos causales de adquisición de competencias</li>
+          <li>Escalabilidad entre contextos geográficos</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="fig-container">
+        <img src="figuras/coverage_methods_concepts.png" alt="Matriz de cobertura" style="max-height:32vh;">
+        <p class="fig-caption">Matriz Métodos &times; Conceptos (68.0% cobertura). Celdas vacías = brechas estructurales</p>
+      </div>
+      <div class="fig-container" style="margin-top:0.5rem;">
+        <img src="figuras/frontier_radar.png" alt="Radar de fronteras" style="max-height:28vh;">
+        <p class="fig-caption">Las 10 dimensiones de más rápido crecimiento</p>
+      </div>
+      <div class="card card-highlight" style="margin-top:0.4rem; font-size:0.85rem;">
+        <h3>Fronteras Más Dinámicas</h3>
+        <p><strong>Crecimiento económico:</strong> 5.73&times; | <strong>Trading:</strong> 2.98&times; | <strong>Simulación:</strong> 5.73&times; | <strong>Literacy:</strong> 1.74&times; | <strong>Clima:</strong> 1.70&times;</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">24</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- SECCIÓN: DISCUSIÓN -->
+<!-- ============================================================== -->
+<div class="section-header bg-accent" id="sec-discusion">
+  <div class="section-icon">IV</div>
+  <h1>Discusión</h1>
+  <p class="subtitle">Aportes críticos y síntesis interpretativa</p>
+  <span class="slide-number">25</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 22: CAMBIO DE PARADIGMA -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-1" id="slide-22">
+  <h2>Un Cambio de Paradigma Profundo</h2>
+  <div class="divider"></div>
+  <div class="quote">
+    "La educación superior ya no es un mero conducto para transmitir conciencia ambiental, sino que se está reposicionando activamente como una incubadora indispensable para la transformación socio-económica y la innovación sistémica."
+  </div>
+  <div class="grid-2" style="margin-top:1rem;">
+    <div class="card card-highlight">
+      <h3>Lo que los resultados establecen</h3>
+      <ul>
+        <li>Expansión de redes geográficas</li>
+        <li>Proliferación de revistas especializadas</li>
+        <li>Consolidación de clusters intelectuales nucleares</li>
+        <li>Crecimiento exponencial post-Agenda 2030</li>
+      </ul>
+    </div>
+    <div class="card card-warning">
+      <h3>Lo que la discusión interpreta</h3>
+      <ul>
+        <li>Tensiones latentes y brechas de implementación</li>
+        <li>Fronteras emergentes y fuerzas tecnológicas</li>
+        <li>Imperativos estructurales para el futuro</li>
+        <li>Puente entre teoría académica y praxis global</li>
+      </ul>
+    </div>
+  </div>
+  <span class="slide-number">26</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 23: ECONOMÍA VERDE -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-2" id="slide-23">
+  <h2>Aporte 1: Alineación con la Economía Verde</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <div class="card card-highlight">
+        <h3>Convergencia creciente pero fragmentada</h3>
+        <p>Los resultados apuntan hacia una convergencia entre currículos universitarios y las realidades de los sistemas económicos sostenibles, pero la alineación sigue siendo <strong>altamente fragmentada</strong>, particularmente en la brecha Norte-Sur Global.</p>
+      </div>
+      <div class="card" style="margin-top:0.5rem;">
+        <h3>Desafío de naciones en desarrollo</h3>
+        <p>Equilibrar prioridades de industrialización rápida con controles ambientales estrictos requiere <strong>marcos educativos altamente localizados</strong>, no modelos pedagógicos importados.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card card-warning">
+        <h3>Imperativos identificados</h3>
+        <ul>
+          <li>Trascender el ambientalismo teórico</li>
+          <li>Participar activamente en diversificación económica</li>
+          <li>Formular ventajas competitivas verdes para industrias locales</li>
+          <li>Traducir la sostenibilidad académica en <strong>"habilidades verdes" accionables</strong></li>
+        </ul>
+      </div>
+      <div class="card card-red" style="margin-top:0.5rem;">
+        <h3>Brecha sistémica</h3>
+        <p>Discrepancia significativa en producción investigativa sobre finanzas verdes entre economías avanzadas y mercados emergentes &mdash; brecha que los paradigmas actuales de EDS no abordan.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">27</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 24: METAMORFOSIS PEDAGÓGICA -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-3" id="slide-24">
+  <h2>Aporte 2: Metamorfosis Pedagógica</h2>
+  <div class="divider"></div>
+  <div class="card card-red" style="margin-bottom:0.8rem;">
+    <p style="font-size:1.1rem; text-align:center;"><strong>Las actualizaciones incrementales a programas existentes son profundamente insuficientes para la crisis actual.</strong></p>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3>Transformación Radical Requerida</h3>
+      <div class="card">
+        <p><strong>Transdisciplinariedad:</strong> Los problemas "perversos" de sostenibilidad no pueden resolverse en silos monodisciplinarios. Co-construcción de conocimiento entre estudiantes, educadores y socios externos.</p>
+      </div>
+      <div class="card" style="margin-top:0.4rem;">
+        <p><strong>Aprendizaje Transformativo:</strong> De adquisición pasiva de conocimiento a <em>transformación radical de identidad</em> &mdash; cultivar "agentes de cambio" que vean su práctica profesional a través del prisma de los límites planetarios.</p>
+      </div>
+    </div>
+    <div>
+      <h3>Evidencia de Intervenciones Efectivas</h3>
+      <div class="card card-highlight">
+        <ul>
+          <li><strong>STEM + ODS:</strong> Proyectos en química e ingeniería de software mejoran competencias interdisciplinarias y motivación intrínseca</li>
+          <li><strong>Ingeniería de software:</strong> Ejercicios prácticos de codificación eficiente energéticamente transforman mentalidades profesionales</li>
+          <li><strong>Ingeniería civil:</strong> Adaptación climática y economía circular equipan profesionales para infraestructura resiliente</li>
+          <li><strong>"Trabajo 5.0":</strong> Marco de competencias que combina principios humano-céntricos con tecnologías avanzadas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">28</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 25: CRISOL INSTITUCIONAL -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-4" id="slide-25">
+  <h2>Aporte 3: El Crisol Institucional</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <div class="card card-warning">
+        <h3>Brecha de Implementación Persistente</h3>
+        <p>Existe un daño persistente entre las <strong>declaraciones de sostenibilidad</strong> de alto nivel y las <strong>realidades pedagógicas</strong> de base. Ejemplo: universidades etíopes muestran que, pese a la presión internacional, la integración de ODS se ve obstaculizada por:</p>
+        <ul>
+          <li>Compromiso institucional débil</li>
+          <li>Restricciones severas de recursos</li>
+          <li>Falta de estructuras de implementación formalizadas</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:0.5rem;">
+        <h3>De la Retórica a la Embebibilidad</h3>
+        <p>Transitar desde compromisos retóricos superficiales hacia una <strong>embebibilidad estructural profunda</strong>: gobernanza, operaciones del campus, extensión comunitaria y desarrollo curricular sistemático.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card card-highlight">
+        <h3>Hallazgo Clave: Soporte Institucional como Mediador</h3>
+        <p>El apoyo institucional visible <strong>media directamente</strong> la relación entre las competencias latentes de sostenibilidad del estudiante y sus <em>intenciones conductuales pro-ambientales reales</em>.</p>
+      </div>
+      <div class="card" style="margin-top:0.5rem;">
+        <h3>Marcos de Evaluación</h3>
+        <p>Instrumentos como <strong>Rounder Sense of Purpose (RSP)</strong> son esenciales para evaluar la adquisición real de competencias EDS, particularmente en formación inicial de docentes.</p>
+      </div>
+      <div class="card card-highlight" style="margin-top:0.5rem;">
+        <h3>Enfoque de Institución Integral</h3>
+        <p>El campus como <strong>laboratorio vivo</strong> para prácticas operativas sostenibles y gobernanza democrática e inclusiva. Gestión compleja del cambio organizacional.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">29</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 26: TRANSFORMACIÓN DIGITAL -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-5" id="slide-26">
+  <h2>Aporte 4: Transformación Digital y Universidad 5.0</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <div class="card card-highlight">
+        <h3>Oportunidades</h3>
+        <ul>
+          <li>Expansión del acceso educativo</li>
+          <li>Reducción drástica de huellas de carbono administrativas</li>
+          <li>Robots de telepresencia + gamificación: eficacia empírica en engagement y autonomía</li>
+          <li>Resiliencia académica en regiones en conflicto o con recursos limitados</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card card-red">
+        <h3>Riesgos</h3>
+        <ul>
+          <li>Exacerbar brechas digitales</li>
+          <li>Residuos electrónicos</li>
+          <li>Costos ambientales ocultos del procesamiento de datos</li>
+          <li>Despliegue acrítico de tecnología</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="card card-warning" style="margin-top:0.8rem;">
+    <h3>Modelo Universidad 5.0</h3>
+    <p style="text-align:center; font-size:1.05rem;">La adopción tecnológica debe estar <strong>inextricablemente ligada</strong> a los valores nucleares de <em>inclusividad, equidad y responsabilidad ambiental</em>. Las infraestructuras tecnológicas deben apoyar directamente el logro de los ODS &mdash; "campus inteligentes y sostenibles".</p>
+  </div>
+  <span class="slide-number">30</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 27: EMPODERAMIENTO DOCENTE -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-1" id="slide-27">
+  <h2>Aporte 5: Empoderar al Educador &mdash; El Motor de la Transformación</h2>
+  <div class="divider"></div>
+  <div class="quote">
+    "Un profesorado bien apoyado y alfabetizado en sostenibilidad es, sin lugar a dudas, el motor indispensable para impulsar la transición urgente de las universidades hacia el cumplimiento de su mandato social más elevado."
+  </div>
+  <div class="grid-2" style="margin-top:0.8rem;">
+    <div>
+      <div class="card card-red">
+        <h3>Vulnerabilidad Sistémica Identificada</h3>
+        <p>Falta generalizada de <strong>formación formalizada</strong> del profesorado en:</p>
+        <ul>
+          <li>Ciencia integrada de la sostenibilidad</li>
+          <li>Evaluación basada en competencias contemporáneas</li>
+          <li>Diseño curricular transdisciplinario</li>
+        </ul>
+        <p style="margin-top:0.3rem;">Solo <strong>37 artículos (8.6%)</strong> del corpus abordan el desarrollo profesional docente.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card card-highlight">
+        <h3>Evidencia de Eficacia</h3>
+        <p>Las intervenciones estructuradas de formación docente mejoran significativamente:</p>
+        <ul>
+          <li>Autoeficacia del profesorado</li>
+          <li>Bases de conocimiento técnico</li>
+          <li>Calidad del engagement transformativo estudiantil</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:0.5rem;">
+        <h3>Ecología Educativa</h3>
+        <p>El crecimiento sostenible del docente depende de la interacción dinámica entre:</p>
+        <p style="text-align:center; margin-top:0.3rem;">
+          <span class="pill pill-green">Capacidades individuales</span>
+          <span class="pill pill-blue">Soporte institucional</span>
+          <span class="pill pill-yellow">Colaboración empresa</span>
+          <span class="pill pill-red">Entorno macro-político</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">31</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- SECCIÓN: CONCLUSIONES -->
+<!-- ============================================================== -->
+<div class="section-header bg-conclusion" id="sec-conclusiones">
+  <div class="section-icon">V</div>
+  <h1>Conclusiones</h1>
+  <p class="subtitle">Síntesis final, limitaciones y direcciones futuras</p>
+  <span class="slide-number">32</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 28: CONCLUSIONES PRINCIPALES -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-2" id="slide-28">
+  <h2>Conclusiones Principales</h2>
+  <div class="divider"></div>
+  <div class="card card-highlight" style="margin-bottom:0.8rem;">
+    <p style="font-size:1.1rem; text-align:center;">La EDS ha transitado de <strong>iniciativas periféricas de conciencia ambiental</strong> hacia un <strong>imperativo sistémico complejo</strong> que demanda transformación institucional y pedagógica profunda.</p>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="flow-step">
+        <div class="flow-num">C1</div>
+        <div class="flow-content">
+          <p><strong>Alineación holística imprescindible:</strong> El éxito depende de la alineación entre prácticas pedagógicas individuales y la arquitectura institucional macro. Los modelos transmisivos son insuficientes.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">C2</div>
+        <div class="flow-content">
+          <p><strong>Del enfoque de institución integral:</strong> Las instituciones deben transitar de compromisos retóricos al enfoque integral donde operaciones, gobernanza, vinculación y currículo operen simétricamente.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">C3</div>
+        <div class="flow-content">
+          <p><strong>Puente academia-economía verde:</strong> Traducir metas de sostenibilidad en habilidades verdes especializadas y accionables para la transición hacia economías circulares.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-step">
+        <div class="flow-num">C4</div>
+        <div class="flow-content">
+          <p><strong>Transformación digital gobernada:</strong> La integración tecnológica debe ser gobernada por principios estrictos de sostenibilidad y equidad para evitar exacerbar desigualdades.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">C5</div>
+        <div class="flow-content">
+          <p><strong>El educador como catalizador:</strong> Los marcos y políticas más meticulosamente diseñados son inertes sin un profesorado completamente equipado con agilidad pedagógica y expertise en pensamiento sistémico.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">C6</div>
+        <div class="flow-content">
+          <p><strong>Re-imaginación ontológica:</strong> La EDS no es una adición al repertorio académico; es la re-imaginación fundamental del propósito de la universidad en el Antropoceno.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">33</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 29: LIMITACIONES -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-3" id="slide-29">
+  <h2>Limitaciones del Estudio</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <div class="card card-warning">
+        <h3>Limitaciones Metodológicas</h3>
+        <ul>
+          <li>Dependencia de Scopus, WoS y ERIC favorece publicaciones en <strong>inglés</strong></li>
+          <li>Posible subrepresentación del discurso del <strong>Sur Global</strong></li>
+          <li>Exclusión de literatura gris, informes institucionales y documentos de política</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card card-warning">
+        <h3>Limitaciones del Análisis con IA</h3>
+        <ul>
+          <li>La interpretación de constructos temáticos latentes está sujeta a los <strong>límites algorítmicos</strong> del modelo generativo</li>
+          <li>Protocolos de verificación humana estrictos (92% grounding) pero no exentos de sesgo interpretativo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">34</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 30: DIRECCIONES FUTURAS -->
+<!-- ============================================================== -->
+<div class="slide bg-gradient-4" id="slide-30">
+  <h2>Direcciones Futuras de Investigación</h2>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div>
+      <div class="card card-highlight">
+        <h3>Pivote Metodológico Urgente</h3>
+        <ul>
+          <li>De estudios de caso transversales y encuestas auto-reportadas hacia diseños <strong>longitudinales</strong> y <strong>cuasi-experimentales</strong></li>
+          <li>Evidencia empírica del impacto causal a largo plazo de intervenciones específicas (ABP, simulaciones digitales)</li>
+          <li>Comportamientos pro-ambientales <em>reales y sostenidos</em> + éxito profesional en la economía verde</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Prioridades Sustantivas</h3>
+        <ul>
+          <li><strong>Abordar la asimetría geográfica:</strong> Amplificar investigación desde contextos socio-económicos de naciones en desarrollo</li>
+          <li><strong>Intersección IA-sostenibilidad:</strong> Implicaciones éticas y ambientales de la IA en el aprendizaje</li>
+          <li><strong>Evaluación sistémica del cambio institucional:</strong> Métricas sofisticadas para enfoques de institución integral</li>
+          <li><strong>Colaboraciones universidad-industria:</strong> Resultados tangibles y medibles</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="card card-highlight" style="margin-top:0.8rem; text-align:center;">
+    <p style="font-size:1.1rem;">Transitar del <strong>mapeo conceptual</strong> a la generación rigurosa de <strong>modelos basados en evidencia</strong> capaces de asegurar los mandatos educativos transformativos del siglo XXI.</p>
+  </div>
+  <span class="slide-number">35</span>
+</div>
+
+<!-- ============================================================== -->
+<!-- DIAPOSITIVA 31: CIERRE -->
+<!-- ============================================================== -->
+<div class="slide bg-title" id="slide-31" style="text-align:center;">
+  <p class="small-text" style="font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:1rem; color:#64ffda;">Revisión Bibliométrica &bull; 442 Documentos &bull; 112 Países</p>
+  <h1 style="font-size:2rem; max-width:80%; margin:0 auto;">
+    Más Allá de la Conciencia Ambiental
+  </h1>
+  <p class="subtitle" style="font-size:1.3rem; max-width:70%; margin:0.5rem auto 1.5rem auto;">
+    La educación para el desarrollo sostenible no es una adición incremental al repertorio académico; es la <strong style="color:#64ffda;">re-imaginación fundamental</strong> del propósito ontológico de la universidad en la época del Antropoceno.
+  </p>
+  <div class="divider" style="margin:1rem auto;"></div>
+  <div class="grid-3" style="max-width:70%; margin:1.5rem auto 0 auto;">
+    <div class="stat-box">
+      <span class="stat-number" style="font-size:1.5rem;">5</span>
+      <span class="stat-label">Pilares intelectuales</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number" style="font-size:1.5rem;">6</span>
+      <span class="stat-label">Temas inductivos</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number" style="font-size:1.5rem;">40</span>
+      <span class="stat-label">Brechas identificadas</span>
+    </div>
+  </div>
+  <p style="margin-top:2rem; color:#a0b4c8; font-size:0.9rem;">Gracias por su atención</p>
+  <p class="small-text" style="margin-top:0.5rem;">Palabras clave: Educación para el Desarrollo Sostenible &bull; Educación Superior &bull; Bibliometría &bull; Inteligencia Artificial &bull; Habilidades Verdes</p>
+  <span class="slide-number">36</span>
+</div>
+
+<!-- ===== KEYBOARD NAVIGATION ===== -->
+<script>
+(function() {
+  const slides = document.querySelectorAll('.slide, .section-header');
+  let current = 0;
+
+  function goTo(index) {
+    if (index >= 0 && index < slides.length) {
+      current = index;
+      slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      goTo(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goTo(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goTo(slides.length - 1);
+    }
+  });
+
+  // Update current slide on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        current = Array.from(slides).indexOf(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(slide => observer.observe(slide));
+})();
+</script>
+
+</body>
+</html>
